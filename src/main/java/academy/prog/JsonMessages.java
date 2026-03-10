@@ -1,6 +1,7 @@
 package academy.prog;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class JsonMessages {
@@ -9,5 +10,11 @@ public class JsonMessages {
     public JsonMessages(List<Message> sourceList, int fromIndex) {
         for (int i = fromIndex; i < sourceList.size(); i++)
             list.add(sourceList.get(i));
+    }
+    public JsonMessages(List<Message> filteredList) {
+        list.addAll(filteredList);
+    }
+    public List<Message> getList() {
+        return Collections.unmodifiableList(list);
     }
 }

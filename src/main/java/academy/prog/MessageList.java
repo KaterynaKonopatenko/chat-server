@@ -1,5 +1,6 @@
 package academy.prog;
 
+import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 import com.google.gson.Gson;
@@ -23,8 +24,17 @@ public class MessageList {
 		list.add(m);
 	}
 	
-	public synchronized String toJSON(int n) {
+	public synchronized String toJSON(int n, String login) {
 		if (n < 0 || n >= list.size()) return null;
-		return gson.toJson(new JsonMessages(list, n));
+		List<Message> filtered = new ArrayList<>();
+		for(int i = n; i < list.size(); i++) {
+			Message m = list.get(i);
+			String to = m.getTo();
+			String from = m.getFrom();
+
+			if(to == null || to.equals(login) || from.equals(login)) filtered.add(m);
+		}
+		if(filtered.isEmpty()) return null;
+		return gson.toJson(filtered);
 	}
 }

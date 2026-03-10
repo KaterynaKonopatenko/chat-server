@@ -1,5 +1,6 @@
 package academy.prog;
 
+import com.google.gson.Gson;
 import jakarta.servlet.http.*;
 
 import java.io.ByteArrayOutputStream;
@@ -9,6 +10,9 @@ import java.nio.charset.StandardCharsets;
 
 public class AddServlet extends HttpServlet {
 
+
+    private Gson gson = new Gson();
+
 	private MessageList msgList = MessageList.getInstance();
 
 	@Override
@@ -16,11 +20,13 @@ public class AddServlet extends HttpServlet {
 		byte[] buf = requestBodyToArray(req); // json
         String bufStr = new String(buf, StandardCharsets.UTF_8);
 
-		Message msg = Message.fromJSON(bufStr);
-		if (msg != null)
-			msgList.add(msg);
-		else
-			resp.setStatus(HttpServletResponse.SC_BAD_REQUEST); // 400
+		Message msg = gson.fromJson(bufStr, Message.class);
+
+		if(msg != null) {
+            msgList.add(msg);
+        }else {
+            resp.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+        }
 	}
 
 	private byte[] requestBodyToArray(HttpServletRequest req) throws IOException {
